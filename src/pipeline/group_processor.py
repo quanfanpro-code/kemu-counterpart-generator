@@ -481,7 +481,7 @@ def process_group(group_data: Tuple[Any, pd.DataFrame]) -> Tuple[List[Dict[str, 
     deadline = monotonic() + SPLIT_TIME_LIMIT_SECONDS
     def check_time():
         if monotonic() >= deadline:
-            raise TimeoutError("拆分未完成：达到每张凭证30秒上限")
+            raise TimeoutError(f"拆分未完成：达到每张凭证{SPLIT_TIME_LIMIT_SECONDS}秒上限")
     split_warnings = []
     try:
         groups = _split_contiguous_balanced_groups(processor, group_data[1], check_time)

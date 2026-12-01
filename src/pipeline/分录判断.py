@@ -13,7 +13,7 @@ from ..core.algorithms import find_balanced_subsets
 from ..core.摘要判断 import compare_summaries, extract_summary, RELATION_THRESHOLD
 
 
-SPLIT_TIME_LIMIT_SECONDS = 30
+SPLIT_TIME_LIMIT_SECONDS = 60
 SCORE_MARGIN = 0.05
 
 
@@ -119,7 +119,7 @@ def _summary(row):
 
 
 def choose_voucher_groups(group, baseline, deadline=None):
-    """每张凭证共享30秒，超时不采用未完整比较的候选。"""
+    """每张凭证共享一个截止时间，超时不采用未完整比较的候选。"""
     if deadline is None:
         deadline = monotonic() + SPLIT_TIME_LIMIT_SECONDS
     def check_time():
@@ -132,7 +132,7 @@ def choose_voucher_groups(group, baseline, deadline=None):
         base = (tuple(tuple(position_of[idx] for idx in part.index) for part in baseline)
                 if baseline else None)
         return SplitDecision(base, complete=False,
-                             reason="拆分未完成：达到每张凭证30秒上限，保留原处理")
+                             reason=f"拆分未完成：达到每张凭证{SPLIT_TIME_LIMIT_SECONDS}秒上限，保留原处理")
 
 
 def _choose_voucher_groups(group, baseline, check_time):

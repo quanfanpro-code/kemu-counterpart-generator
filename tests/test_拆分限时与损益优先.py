@@ -43,7 +43,7 @@ def test_摘要比较超时保留基线并警告(monkeypatch):
     base = [source.iloc[:2], source.iloc[2:]]
     result = module.choose_voucher_groups(source, base)
     assert not result.complete and result.groups == ((0, 1), (2, 3))
-    assert "30秒" in result.reason and "未完成" in result.reason
+    assert f"{module.SPLIT_TIME_LIMIT_SECONDS}秒" in result.reason and "未完成" in result.reason
     clock[0] = 0
     rows, warnings = process_group((VOUCHER, source))
     assert warnings and "未完成" in warnings[0]
